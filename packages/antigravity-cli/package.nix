@@ -4,7 +4,6 @@
   flake,
   stdenv,
   fetchurl,
-  formatelf,
   versionCheckHook,
   versionCheckHomeHook,
   codesignCheckHook,
@@ -31,12 +30,9 @@ stdenv.mkDerivation {
 
   src = srcFor platform;
 
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ formatelf ];
-
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-    (lib.getLib stdenv.cc.cc)
-  ];
-
+  # Linux sources are static musl builds and need no patching: agy's
+  # terminal sandbox re-executes /proc/self/exe without /nix/store in
+  # view, so a Nix store interpreter would fail with ENOENT there.
   dontStrip = true;
 
   sourceRoot = ".";

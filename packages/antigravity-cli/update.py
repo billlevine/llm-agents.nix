@@ -19,8 +19,8 @@ MANIFEST_BASE = (
     "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests"
 )
 PLATFORMS = {
-    "x86_64-linux": "linux_amd64",
-    "aarch64-linux": "linux_arm64",
+    "x86_64-linux": "linux_amd64_musl",
+    "aarch64-linux": "linux_arm64_musl",
     "aarch64-darwin": "darwin_arm64",
 }
 
